@@ -16,6 +16,24 @@ export const formatCurrency = (amount: number): string => {
   }).format(amount);
 };
 
+export const formatDate = (dateStr: string): string => {
+  if (!dateStr) return "";
+  const date = new Date(dateStr + "T00:00:00");
+  return date.toLocaleDateString("es-ES", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+};
+
+export const calculateDays = (pickupDate: string, returnDate: string): number => {
+  const pickup = new Date(pickupDate);
+  const returnD = new Date(returnDate);
+  const diff = returnD.getTime() - pickup.getTime();
+  return Math.max(1, Math.ceil(diff / (1000 * 60 * 60 * 24)));
+};
+
 export const applyDiscount = (price: number, discountPct: number): number => {
   return price * (1 - discountPct / 100);
 };
