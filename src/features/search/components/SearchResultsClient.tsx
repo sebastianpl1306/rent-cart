@@ -21,9 +21,8 @@ export const SearchResultsClient = ({ initialResults, initialParams }: Props) =>
   const returnDate = searchParams.get("returnDate") || initialParams.returnDate;
   const { results, loading, error, params } = useAppSelector((s) => s.search);
 
-  //const isLoading = loading && results.length === 0;
+  const isLoading = loading && results.length === 0;
   const displayResults = results.length > 0 ? results : initialResults;
-  const isLoading = false;
 
   return (
     <main className="min-h-screen bg-gray-50">
