@@ -1,8 +1,11 @@
+'use client';
 import Link from "next/link";
 import Image from "next/image";
+import { useState } from "react";
 import { Vehicle } from "@/src/lib/types";
 import { VehicleBadge } from "./VehicleBadge";
-import { calculateDays, formatCurrency, formatDate } from "@/src/lib/utils";
+import { applyDiscount, calculateDays, calculatePrice, DISCOUNT_PERCENTAGE, formatCurrency, formatDate } from "@/src/lib/utils";
+import { Button } from "@/src/components/Button";
 
 interface Props {
   vehicle: Vehicle;
@@ -17,9 +20,22 @@ export const SummaryClient = ({
   returnDate,
   location,
 }: Props) => {
+  const [confirmed, setConfirmed] = useState(false);
+  const [loading, setLoading] = useState(false);
   const backQuery = new URLSearchParams({ location, pickupDate, returnDate }).toString();
 
   const days = pickupDate && returnDate ? calculateDays(pickupDate, returnDate) : 1;
+  const baseTotal = calculatePrice(vehicle.dailyPrice, days);
+  const discountedDaily = applyDiscount(vehicle.dailyPrice, DISCOUNT_PERCENTAGE);
+  const discountedTotal = calculatePrice(discountedDaily, days);
+  const savings = baseTotal - discountedTotal;
+
+  const handleConfirm = async () => {
+    setLoading(true);
+    await new Promise((r) => setTimeout(r, 1500));
+    setLoading(false);
+    setConfirmed(true);
+  };
 
   return (
     <main className="min-h-screen bg-gray-50">
@@ -188,9 +204,63 @@ export const SummaryClient = ({
                     <span className="text-gray-500">
                       {formatCurrency(vehicle.dailyPrice)} × {days} días
                     </span>
+                    <span className="font-medium text-gray-400 line-through">
+                      {formatCurrency(baseTotal)}
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">Precio con descuento</span>
+                    <span className="font-medium text-gray-700">
+                      {formatCurrency(discountedDaily)} × {days}
+                    </span>
+                  </div>
+                  <div
+                    className="flex justify-between rounded-lg px-2 py-1.5"
+                    style={{ background: "rgba(255,77,0,0.08)" }}
+                  >
+                    <span className="font-semibold" style={{ color: "#FF4D00" }}>
+                      Descuento {DISCOUNT_PERCENTAGE}% OFF
+                    </span>
+                    <span className="font-bold" style={{ color: "#FF4D00" }}>
+                      -{formatCurrency(savings)}
+                    </span>
+                  </div>
+                </div>
+
+                <div
+                  className="border-t-2 border-dashed pt-4"
+                  style={{ borderColor: "rgba(255,77,0,0.2)" }}
+                >
+                  <div className="flex justify-between items-end">
+                    <div>
+                      <p className="text-xs text-gray-500 uppercase tracking-wide">
+                        Total a pagar
+                      </p>
+                      <p className="text-3xl font-black font-syne" style={{ color: "#FF4D00" }}>
+                        {formatCurrency(discountedTotal)}
+                      </p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-xs text-gray-400 line-through">
+                        {formatCurrency(baseTotal)}
+                      </p>
+                      <p className="text-xs font-bold text-green-600">
+                        Ahorras {formatCurrency(savings)}
+                      </p>
+                    </div>
                   </div>
                 </div>
               </section>
+
+              <Button
+                onClick={handleConfirm}
+                loading={loading}
+                size="lg"
+                className="w-full"
+                aria-label={`Confirmar reserva del ${vehicle.name} por ${formatCurrency(discountedTotal)}`}
+              >
+                {loading ? "Procesando reserva..." : "Confirmar Reserva"}
+              </Button>
             </div>
           </div>
         </div>

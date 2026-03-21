@@ -34,6 +34,10 @@ export const calculateDays = (pickupDate: string, returnDate: string): number =>
   return Math.max(1, Math.ceil(diff / (1000 * 60 * 60 * 24)));
 };
 
+export const calculatePrice = (dailyPrice: number, days: number): number => {
+  return dailyPrice * days;
+};
+
 export const applyDiscount = (price: number, discountPct: number): number => {
   return price * (1 - discountPct / 100);
 };
