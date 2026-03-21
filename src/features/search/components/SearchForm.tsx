@@ -41,8 +41,20 @@ export const SearchForm: React.FC<SearchFormProps> = ({
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
+  const validate = (): boolean => {
+    const newErrors: Record<string, string> = {};
+    if (!location.trim()) newErrors.location = "Ingresa una ciudad o aeropuerto";
+    if (!pickupDate) newErrors.pickupDate = "Selecciona la fecha de recogida";
+    if (!returnDate) newErrors.returnDate = "Selecciona la fecha de devolución";
+    if (pickupDate && returnDate && returnDate <= pickupDate)
+      newErrors.returnDate = "La devolución debe ser después de la recogida";
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
   const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!validate()) return;
     setLoading(true);
     const params = { location, pickupDate, returnDate };
     const query = new URLSearchParams(params).toString();
