@@ -188,4 +188,8 @@ export const vehicleService = {
     );
     return filtered.length > 0 ? filtered : MOCK_VEHICLES;
   },
+  getVehicleById: async (id: string): Promise<Vehicle | null> => {
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    return MOCK_VEHICLES.find((v) => v.id === id) ?? null;
+  },
 };
