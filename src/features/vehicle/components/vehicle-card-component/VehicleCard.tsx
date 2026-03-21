@@ -1,20 +1,30 @@
-import { Vehicle } from "@/src/lib/types";
+"use client";
 import Image from "next/image";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useAppDispatch } from "@/src/lib/store/hooks";
+import { Vehicle } from "@/src/lib/types";
 import { VehicleBadge } from "../VehicleBadge";
 import { applyDiscount, DISCOUNT_PERCENTAGE, formatCurrency } from "@/src/lib/utils";
 import { Button } from "@/src/components/Button";
+import { setSelectedVehicle } from "@/src/lib/store/slices/searchSlice";
 
 interface Props {
   vehicle: Vehicle;
 }
 
 export const VehicleCard = ({ vehicle }: Props) => {
+  const dispatch = useAppDispatch();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
   const originalPrice = vehicle.dailyPrice;
   const discountedPrice = applyDiscount(originalPrice, DISCOUNT_PERCENTAGE);
   const price4Days = discountedPrice * 4;
 
   const handleReserve = () => {
-    console.log("Reservar vehículo:", vehicle);
+    dispatch(setSelectedVehicle(vehicle));
+    const query = searchParams.toString();
+    router.push(`/summary/${vehicle.id}?${query}`);
   };
 
   return (
