@@ -175,17 +175,7 @@ export const vehicleService = {
   searchVehicles: async (params: SearchParams): Promise<Vehicle[]> => {
     await new Promise((resolve) => setTimeout(resolve, 1200));
     const locationLower = params.location.toLowerCase();
-    const filtered = MOCK_VEHICLES.filter(
-      (v) =>
-        v.location.toLowerCase().includes(locationLower) ||
-        locationLower.includes("miami") ||
-        locationLower.includes("new york") ||
-        locationLower.includes("los angeles") ||
-        locationLower.includes("orlando") ||
-        locationLower.includes("las vegas") ||
-        locationLower.includes("airport") ||
-        locationLower.length > 2
-    );
+    const filtered = MOCK_VEHICLES.filter((v) => v.location.toLowerCase().includes(locationLower));
     return filtered.length > 0 ? filtered : MOCK_VEHICLES;
   },
   getVehicleById: async (id: string): Promise<Vehicle | null> => {
