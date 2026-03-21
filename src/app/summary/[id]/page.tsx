@@ -1,6 +1,7 @@
+import { Suspense } from "react";
+import { notFound } from "next/navigation";
 import { SummaryClient } from "@/src/features/vehicle/components";
 import { vehicleService } from "@/src/lib/services/vehicleService";
-import { notFound } from "next/navigation";
 
 interface SummaryPageProps {
   params: Promise<{ id: string }>;
@@ -19,11 +20,13 @@ export default async function SummaryPage({ params, searchParams }: SummaryPageP
   if (!vehicle) notFound();
 
   return (
-    <SummaryClient
-        vehicle={vehicle}
-        pickupDate={sp.pickupDate || ""}
-        returnDate={sp.returnDate || ""}
-        location={sp.location || ""}
-    />
+    <Suspense fallback={<div className="min-h-screen bg-gray-50 animate-pulse" aria-busy="true" />}>
+      <SummaryClient
+          vehicle={vehicle}
+          pickupDate={sp.pickupDate || ""}
+          returnDate={sp.returnDate || ""}
+          location={sp.location || ""}
+      />
+    </Suspense>
   );
 }

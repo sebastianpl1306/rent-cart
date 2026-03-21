@@ -6,6 +6,8 @@ import { getTodayString, getTomorrowString } from "@/src/lib/utils";
 import { PickupDate } from "./PickupDate";
 import { ReturnDate } from "./ReturnDate";
 import { PickLocation } from "./PickLocation";
+import { useAppDispatch } from "@/src/lib/store/hooks";
+import { searchVehicles } from "@/src/lib/store/slices/searchSlice";
 
 interface SearchFormProps {
   variant?: "hero" | "compact";
@@ -29,6 +31,7 @@ export const SearchForm: React.FC<SearchFormProps> = ({
   variant = "hero",
   initialValues = {},
 }) => {
+  const dispatch = useAppDispatch();
   const router = useRouter();
   const [location, setLocation] = useState(initialValues.location || "");
   const [pickupDate, setPickupDate] = useState(
@@ -57,6 +60,7 @@ export const SearchForm: React.FC<SearchFormProps> = ({
     if (!validate()) return;
     setLoading(true);
     const params = { location, pickupDate, returnDate };
+    await dispatch(searchVehicles(params));
     const query = new URLSearchParams(params).toString();
     router.push(`/search?${query}`);
     setLoading(false);

@@ -54,7 +54,7 @@ export const SearchResultsClient = ({ initialResults, initialParams }: Props) =>
             ) : (
             <div>
                 <h1 className="text-2xl font-extrabold text-gray-900">
-                <span className="text-[#FF4D00]">4</span>{" "}
+                <span className="text-[#FF4D00]">{displayResults.length}</span>{" "}
                 vehículos encontrados
                 </h1>
                 <p className="text-gray-500 text-sm mt-1">
