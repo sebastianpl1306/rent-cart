@@ -1,3 +1,5 @@
+import { SearchForm } from "@/src/features/search/components"
+
 export const MainHeroContent = () => {
   return (
     <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 py-12 text-center">
@@ -39,6 +41,10 @@ export const MainHeroContent = () => {
             <strong className="text-white font-bold">40% de descuento</strong>{" "}
             ahora mismo
         </p>
+
+        <div className="w-full max-w-5xl animate-slide-up">
+            <SearchForm variant="hero" />
+        </div>
     </div>
   )
 }
